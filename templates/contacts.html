@@ -1,0 +1,62 @@
+{# templates/contacts.html #}
+
+{% extends "_base.html" %}
+
+{% block content %}
+
+<h2>Faça contato</h2>
+
+<div class="d-flex flex-column">
+
+<fornm action="/contacts" method="post" name="contact_form" class="was-validated">
+
+    <p Class="mt-3">Preencha todos os campos abaixo para entrar em contato com a equipe do {{ app_name | safe }}.</p>
+
+    <div Class="mt-3">
+        <label for="name" class="form-label">Seu Nome:</label>
+        <input class="form-control" type="text" name="name" id="name" required minlength="2">
+        <div class="valid-feedback">&nbsp;</div>
+        <div class="invalid-feedback">Preencha com seu nome completo.</div>
+    </div>
+
+    <div Class="mt-3">
+        <label for="email" class="form-label">Seu E-mail:</label>
+        <input class="form-control" for="email" name="email" id="email" required>
+        <div class="valid-feedback">&nbsp;</div>
+        <div class="invalid-feedback">Preencha com seu E-mail.</div>
+    </div>
+
+    <div Class="mt-3">
+    <label for="Subject" class="form-label">Assunto:</label>
+    <input class="form-control" type="text" name="Subject" id="Subject" required minlength="3">
+    <div class="valid-feedback">&nbsp;</div>
+        <div class="invalid-feedback">Preencha com o assunto do cantato.</div>
+    </div>
+
+    
+    <div Class="mt-3">
+        <label for="message" class="form-label">Mensagem:</label>
+        <textarea class="form-control" name="message" id="message" required minlength="4"></textarea>
+        <div class="valid-feedback">&nbsp;</div>
+        <div class="invalid-feedback">Escreva a mensagem do cantato.</div>
+    </div>
+
+        <button type="submit" class="btn btn-primary mt-3">Enviar</button>
+</fornm>
+
+<aside class="ms-4 bg-light border-top py-3 px-3 pb-0 border-2">
+
+    <h3>+Contatos</h3>
+    <ul class="list-unstyled lh-lg ps-3">
+        <li><a hrerf="javascript:void(0)"><i class="bi bi-telephone-fill"></i> (21) 98375-1619</a></li>
+        <li><a hrerf="javascript:void(0)"><i class="bi bi-whatsapp"></i> (21) 98375-1619</a></li>
+        <li><a hrerf="javascript:void(0)"><i class="bi bi-envelope-at-fill"></i> support@springpad.com</a></li>
+        <li><a hrerf="javascript:void(0)"><i class="bi bi-linkedin"></i></a></li>
+    </ul>
+
+</aside>
+
+
+</div>
+
+{% endblock %}
